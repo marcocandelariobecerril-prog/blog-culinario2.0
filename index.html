@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabores & Tradiciones | Blog Culinario</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --rojo-tomate: #e74c3c;
+            --verde-albahaca: #27ae69;
+            --naranja-zanahoria: #e67e22;
+            --amarillo-maiz: #f1c40f;
+            --marron-chocolate: #8b4513;
+            --crema: #f9f5f0;
+            --gris-oscuro: #2c3e50;
+            --gris-claro: #ecf0f1;
+            --blanco: #ffffff;
+            --sombra: 0 10px 20px rgba(0,0,0,0.1);
+            --sombra-intensa: 0 15px 30px rgba(0,0,0,0.15);
+            --transicion: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --crema: #1a1a1a;
+            --gris-claro: #2d2d2d;
+            --gris-oscuro: #ecf0f1;
+            --blanco: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--crema);
+            transition: background-color 0.5s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--naranja-zanahoria);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--naranja-zanahoria);
+            color: var(--blanco);
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transicion);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--rojo-tomate);
+            transform: translateY(-3px);
+            box-shadow: var(--sombra);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transicion);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--rojo-tomate);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--rojo-tomate);
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 0;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            position: relative;
+            padding: 0.5rem 0;
+            font-weight: 500;
+            transition: var(--transicion);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--rojo-tomate);
+            transition: var(--transicion);
+        }
+
+        .nav-menu a:hover {
+            color: var(--rojo-tomate);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--gris-oscuro);
+            transition: var(--transicion);
+        }
+
+        .theme-toggle:hover {
+            color: var(--rojo-tomate);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .cta-button {
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Featured Recipes */
+        .featured-recipes {
+            background-color: var(--blanco);
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .recipe-card {
+            background: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-intensa);
+        }
+
+        .recipe-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transicion);
+        }
+
+        .recipe-card:hover .recipe-image img {
+            transform: scale(1.1);
+        }
+
+        .recipe-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            background-color: var(--verde-albahaca);
+            color: var(--blanco);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .recipe-badge.popular {
+            background-color: var(--rojo-tomate);
+        }
+
+        .recipe-badge.spicy {
+            background-color: var(--naranja-zanahoria);
+        }
+
+        .recipe-badge.healthy {
+            background-color: var(--verde-albahaca);
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+        }
+
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .recipe-button {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            background-color: var(--gris-claro);
+            color: var(--gris-oscuro);
+        }
+
+        .recipe-button:hover {
+            background-color: var(--naranja-zanahoria);
+            color: var(--blanco);
+        }
+
+        /* Categories */
+        .categories {
+            background-color: var(--crema);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: var(--blanco);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--naranja-zanahoria);
+        }
+
+        .category-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-count {
+            color: var(--rojo-tomate);
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            text-align: left;
+        }
+
+        .about-text h2::after {
+            left: 0;
+            transform: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            border-radius: 50%;
+            transition: var(--transicion);
+        }
+
+        .social-links a:hover {
+            background-color: var(--rojo-tomate);
+            transform: translateY(-3px);
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: var(--transicion);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            text-align: center;
+        }
+
+        .newsletter-content h2 {
+            color: var(--blanco);
+        }
+
+        .newsletter-content h2::after {
+            background-color: var(--amarillo-maiz);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            margin-top: 2rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 0 30px;
+            background-color: var(--amarillo-maiz);
+            color: var(--gris-oscuro);
+            border: none;
+            border-radius: 0 30px 30px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--naranja-zanahoria);
+            color: var(--blanco);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3, .footer-section h4 {
+            color: var(--amarillo-maiz);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            transition: var(--transicion);
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--amarillo-maiz);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-menu ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .nav-menu {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            .nav-menu.active {
+                display: block;
+            }
+            
+            .hero {
+                height: 60vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-text h2 {
+                text-align: center;
+            }
+            
+            .about-text h2::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                border-radius: 30px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 3rem 0;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .recipes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <div>
+                    <h1>Sabores & Tradiciones</h1>
+                    <p>Recetas caseras con amor</p>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="nav-menu">
+                <ul class="menu-list">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#recetas">Recetas</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#sobre-mi">Sobre Mí</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Descubre el Arte de la Cocina</h1>
+            <p>Recetas tradicionales, técnicas modernas y sabores inolvidables</p>
+            <button class="btn cta-button">Explorar Recetas</button>
+        </div>
+    </section>
+
+    <!-- Featured Recipes -->
+    <section class="featured-recipes" id="recetas">
+        <div class="container">
+            <h2>Recetas Destacadas</h2>
+            <div class="recipes-grid">
+                
+                <!-- Receta 1 -->
+                <article class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="lasagna-original..jpg" alt="Lasaña tradicional italiana">
+                        <span class="recipe-badge popular">Popular</span>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>Lasaña de la Abuela</h3>
+                        <p>Una receta tradicional italiana con capas de pasta, carne y bechamel.</p>
+                        <div class="recipe-meta">
+                            <span><i class="far fa-clock"></i> 90 min</span>
+                            <span><i class="fas fa-signal"></i> Media</span>
+                            <span><i class="fas fa-users"></i> 6 personas</span>
+                        </div>
+                        <a href="receta-lasagna.html" class="btn recipe-button">Ver Receta</a>
+                    </div>
+                </article>
+
+                <!-- Receta 2 -->
+                <article class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="840_560.jpg" alt="Guacamole mexicano">
+                        <span class="recipe-badge spicy">Picante</span>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>Guacamole Mexicano</h3>
+                        <p>Auténtico guacamole con aguacates maduros y un toque de chile.</p>
+                        <div class="recipe-meta">
+                            <span><i class="far fa-clock"></i> 15 min</span>
+                            <span><i class="fas fa-signal"></i> Fácil</span>
+                            <span><i class="fas fa-users"></i> 4 personas</span>
+                        </div>
+                        <a href="receta-guacamole.html" class="btn recipe-button">Ver Receta</a>
+                    </div>
+                </article>
+
+                <!-- Receta 3 -->
+                <article class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="Sushi_Interior_Gourmet.jpg" alt="Sushi casero">
+                        <span class="recipe-badge healthy">Saludable</span>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>Sushi Casero</h3>
+                        <p>Aprende a preparar sushi perfecto en casa con ingredientes frescos.</p>
+                        <div class="recipe-meta">
+                            <span><i class="far fa-clock"></i> 60 min</span>
+                            <span><i class="fas fa-signal"></i> Difícil</span>
+                            <span><i class="fas fa-users"></i> 2 personas</span>
+                        </div>
+                        <a href="receta-sushi.html" class="btn recipe-button">Ver Receta</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categorias">
+        <div class="container">
+            <h2>Categorías</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Platos Principales</h3>
+                    <p>Recetas completas para tus comidas principales</p>
+                    <div class="recipe-count">12 recetas</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Ensaladas</h3>
+                    <p>Platos frescos y saludables para cualquier ocasión</p>
+                    <div class="recipe-count">8 recetas</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-ice-cream"></i>
+                    </div>
+                    <h3>Postres</h3>
+                    <p>Dulces tentaciones para endulzar tu día</p>
+                    <div class="recipe-count">15 recetas</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-glass-martini-alt"></i>
+                    </div>
+                    <h3>Bebidas</h3>
+                    <p>Refrescantes combinaciones para acompañar tus comidas</p>
+                    <div class="recipe-count">6 recetas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="about" id="sobre-mi">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre Mí</h2>
+                    <p>¡Hola! Marco Antonio, una apasionado de la cocina desde que tengo memoria. Crecí viendo a mi abuela preparar platillos increíbles y ahora quiero compartir ese conocimiento contigo.</p>
+                    <p>Mi misión es demostrar que cocinar puede ser divertido, creativo y accesible para todos. En este blog encontrarás recetas probadas, consejos prácticos y mucha inspiración culinaria.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Suscríbete al Para aprender</h2>
+                <p>Recibe nuevas recetas cada semana directamente en tu email</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Tu email aquí..." required>
+                    <button type="submit">Suscribirme</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sabores & Tradiciones</h3>
+                    <p>Compartiendo recetas desde hoy</p>
+                    <p>Donde la tradición se encuentra con la innovación en la cocina.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#recetas">Recetas</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#sobre-mi">Sobre Mí</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> maecocan@gmail.com.com</p>
+                    <p><i class="fas fa-phone"></i> +34 123 456 789</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mexico</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Sabores & Tradiciones. Creado por Marco Antonio.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.nav-menu').classList.remove('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.recipe-card, .category-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
